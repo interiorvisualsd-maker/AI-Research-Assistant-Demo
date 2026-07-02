@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body {
+  @apply bg-white text-slate-900 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ChatGPT-style scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+
+/* Markdown-ish styling for AI answers */
+.answer-prose strong { @apply font-semibold text-slate-900; }
+.answer-prose em { @apply italic text-slate-600; }
+.answer-prose ul { @apply list-disc ml-5 my-2 space-y-1; }
+.answer-prose ol { @apply list-decimal ml-5 my-2 space-y-1; }
+.answer-prose p { @apply my-2; }
+.answer-prose code { @apply bg-slate-100 px-1 rounded text-sm font-mono; }
+.answer-prose blockquote { @apply border-l-4 border-slate-200 pl-4 italic text-slate-600 my-2; }
