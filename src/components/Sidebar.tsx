@@ -172,7 +172,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className={`px-2 py-0.5 rounded text-[10px] font-medium transition-all ${
         active
-          ? "bg-[var(--accent-bg)] text-[var(--accent)] border border-[rgba(212,184,150,0.3)]"
+          ? "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]"
           : "bg-transparent text-[var(--text-muted)] hover:bg-[var(--bg-hover)] border border-transparent"
       }`}
     >

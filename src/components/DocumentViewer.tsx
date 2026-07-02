@@ -59,7 +59,7 @@ export function DocumentViewer({ citation, onClose }: DocViewerProps) {
               <h3 className="font-semibold text-sm text-[var(--text)] truncate">{citation.filename}</h3>
               <p className="text-xs text-[var(--text-muted)]">
                 Page {citation.page} of {docChunks.length} · {citation.documentType} ·{" "}
-                <span className="text-[var(--accent)]">Citation #{citation.index}</span>
+                <span className="text-[var(--accent)] font-medium">Citation #{citation.index}</span>
               </p>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function DocumentViewer({ citation, onClose }: DocViewerProps) {
           {fullChunk ? (
             <div className="space-y-4">
               {/* Citation badge */}
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--accent-bg)] border border-[rgba(212,184,150,0.2)]">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)]">
                 <span className="text-[10px] font-mono font-semibold text-[var(--accent)]">#{citation.index}</span>
                 <span className="text-[10px] text-[var(--text-muted)]">Source passage cited in answer</span>
               </div>
@@ -111,8 +111,8 @@ export function DocumentViewer({ citation, onClose }: DocViewerProps) {
                         key={c.id}
                         className={`px-2 py-1 rounded text-[10px] font-mono ${
                           c.page === citation.page
-                            ? "bg-[var(--accent-bg)] text-[var(--accent)] border border-[rgba(212,184,150,0.3)]"
-                            : "bg-[var(--bg-hover)] text-[var(--text-muted)] border border-[var(--border)]"
+                            ? "bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]"
+                            : "bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border)]"
                         }`}
                       >
                         p.{c.page}
@@ -161,7 +161,7 @@ function highlightSnippet(fullText: string, snippet: string): React.ReactNode {
   return (
     <>
       {before}
-      <mark className="bg-[rgba(212,184,150,0.18)] text-[var(--text)] px-0.5 py-0.5 rounded">{matched}</mark>
+      <mark className="bg-[var(--accent-soft)] text-[var(--text)] px-0.5 py-0.5 rounded">{matched}</mark>
       {after}
     </>
   );

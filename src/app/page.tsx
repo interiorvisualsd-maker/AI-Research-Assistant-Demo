@@ -144,7 +144,7 @@ export default function HomePage() {
               </svg>
             </button>
             <div className="flex items-center gap-2.5">
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[var(--accent)] to-[#a88860] text-[#1a1a1c] font-bold text-sm shadow-lg">
+              <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-indigo-800 text-white font-bold text-sm shadow-sm">
                 R
               </div>
               <div>
@@ -197,7 +197,7 @@ export default function HomePage() {
             onSubmit={(e) => { e.preventDefault(); ask(input); }}
             className="max-w-3xl mx-auto"
           >
-            <div className="relative flex items-end gap-2 surface rounded-xl glow-accent">
+            <div className="relative flex items-end gap-2 surface rounded-xl shadow-sm focus-within:border-[var(--accent)] focus-within:shadow-md transition-all">
               <textarea
                 ref={inputRef}
                 value={input}
@@ -253,7 +253,7 @@ function WelcomeScreen({ onAsk }: { onAsk: (q: string) => void }) {
   return (
     <div className="h-full flex items-center justify-center px-5 py-8">
       <div className="max-w-2xl w-full text-center animate-fade-in">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[#a88860] text-[#1a1a1c] font-bold text-2xl mb-5 shadow-2xl">
+        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-800 text-white font-bold text-2xl mb-5 shadow-md">
           R
         </div>
         <h2 className="text-2xl font-semibold text-[var(--text)] mb-2 tracking-tight">
@@ -303,7 +303,7 @@ function MessageBubble({
   if (message.role === "user") {
     return (
       <div className="flex justify-end animate-fade-in">
-        <div className="max-w-[85%] bg-[var(--accent-bg)] border border-[rgba(212,184,150,0.15)] rounded-2xl rounded-tr-sm px-4 py-2.5">
+        <div className="max-w-[85%] bg-[var(--accent-soft)] border border-[var(--accent-border)] rounded-2xl rounded-tr-sm px-4 py-2.5">
           <p className="text-sm text-[var(--text)] leading-relaxed">{message.content}</p>
         </div>
       </div>
@@ -366,7 +366,7 @@ function CitationStrip({
           <button
             key={c.index}
             onClick={() => onCitationClick(c)}
-            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[rgba(212,184,150,0.3)] hover:bg-[var(--bg-hover)] transition-all group"
+            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-subtle)] transition-all group"
             title={`${c.filename} p.${c.page}`}
           >
             <span className="text-[10px]">{typeIcons[c.documentType] || "📄"}</span>
